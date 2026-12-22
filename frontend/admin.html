@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCare – Admin Dashboard</title>
+  <link rel="icon" type="image/png" href="img/comsats-logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="brand">
+      <img class="seal" src="img/comsats-logo.png" alt="COMSATS University Islamabad logo">
+      <div>CampusCare<small>CUI Sahiwal</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="active" data-view="complaintsView"><i data-icon="list"></i><span>Complaints</span></button>
+      <button data-view="summaryView"><i data-icon="chart"></i><span>Summary report</span></button>
+    </nav>
+    <div class="user" id="user"></div>
+  </aside>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <h1>Maintenance dashboard</h1>
+        <p id="attention">Loading complaints…</p>
+      </div>
+    </section>
+
+    <!-- View 1: manage complaints -->
+    <section class="view" id="complaintsView">
+      <div class="stats" id="stats"></div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>All complaints <small id="count"></small></h2>
+          <label class="input search"><i data-icon="search" data-size="16"></i><input id="search" placeholder="Search ID, title, student…"></label>
+          <select class="select" id="catFilter"><option value="">All categories</option></select>
+          <select class="select" id="statusFilter"><option value="">All statuses</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Complaint</th><th>Location</th><th>Priority</th><th>Submitted</th><th>Status</th><th></th></tr></thead>
+            <tbody id="rows" class="clickable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: complaint summary report -->
+    <section class="view" id="summaryView" hidden>
+      <div class="card report-head">
+        <div class="report-title">
+          <img class="seal" src="img/comsats-logo.png" alt="COMSATS University Islamabad logo">
+          <div>
+            <h2>Complaint Summary Report</h2>
+            <p>COMSATS University Islamabad, Sahiwal Campus</p>
+            <p id="reportDate"></p>
+          </div>
+        </div>
+        <button class="btn primary no-print" onclick="print()"><i data-icon="printer" data-size="16"></i>Print / Save as PDF</button>
+      </div>
+      <div class="stats" id="summaryStats"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Complaints by category</h3>
+          <p class="sub">Number of complaints received for each facility</p>
+          <div class="bars" id="catChart"></div>
+        </div>
+        <div class="card">
+          <h3>Status breakdown</h3>
+          <p class="sub">Current state of all complaints</p>
+          <div class="segbar" id="statusBar"></div>
+          <ul class="legend" id="statusLegend"></ul>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Category-wise summary</h2></div>
+        <div class="table-wrap">
+          <table class="summary">
+            <thead><tr><th>Category</th><th>Total</th><th>Pending</th><th>In Progress</th><th>Resolved</th><th>Rejected</th><th>High priority</th></tr></thead>
+            <tbody id="summaryRows"></tbody>
+            <tfoot id="summaryTotal"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Complaint details + status update (side drawer) -->
+<div class="overlay side-panel" id="drawer"><aside class="drawer" id="drawerBody"></aside></div>
+
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

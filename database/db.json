@@ -1,0 +1,150 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Maintenance Admin",
+      "regNo": "",
+      "email": "adminpanel@gmail.com",
+      "password": "3b612c75a7b5048a435fb6ec81e52ff92d6d795a8b5a9c17070f6a63c97a53b2",
+      "role": "admin",
+      "createdAt": "2026-12-22T09:48:21.419Z"
+    },
+    {
+      "id": 6,
+      "name": "Abdul Mueed",
+      "regNo": "FA23-BSE-002",
+      "email": "mueedd6@gmail.com",
+      "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "role": "student",
+      "createdAt": "2026-12-22T10:10:26.356Z"
+    }
+  ],
+  "complaints": [
+    {
+      "id": 1011,
+      "studentId": 6,
+      "title": "projector not working",
+      "category": "Classroom",
+      "location": "C block C1.1",
+      "description": "it automatically offs",
+      "priority": "High",
+      "status": "Resolved",
+      "remark": "",
+      "createdAt": "2026-12-22T10:10:58.176Z",
+      "updatedAt": "2026-12-22T12:13:57.181Z"
+    },
+    {
+      "id": 1012,
+      "studentId": 6,
+      "title": "lights are blinking",
+      "category": "Electricity",
+      "location": "C block C2.1",
+      "description": "when we on the ights it would be blinked after 10 minutes",
+      "priority": "Medium",
+      "status": "Resolved",
+      "remark": "",
+      "createdAt": "2026-12-22T10:11:26.139Z",
+      "updatedAt": "2026-12-22T10:48:57.193Z"
+    },
+    {
+      "id": 1013,
+      "studentId": 6,
+      "title": "lab issue",
+      "category": "Laboratory",
+      "location": "C block C2.1",
+      "description": "glass brokem",
+      "priority": "Low",
+      "status": "Resolved",
+      "remark": "",
+      "createdAt": "2026-12-22T12:17:53.362Z",
+      "updatedAt": "2026-12-22T12:35:00.393Z"
+    },
+    {
+      "id": 1014,
+      "studentId": 6,
+      "title": "Ethernet problem",
+      "category": "Internet",
+      "location": "C block C2.1",
+      "description": "the connection is too much poor and the ethernet will be break out",
+      "priority": "High",
+      "status": "In Progress",
+      "remark": "the problem will be fixed it soon",
+      "createdAt": "2026-12-22T12:36:05.070Z",
+      "updatedAt": "2026-12-22T12:36:32.780Z"
+    }
+  ],
+  "status_updates": [
+    {
+      "id": 21,
+      "complaintId": 1011,
+      "status": "Pending",
+      "remark": "Complaint submitted",
+      "by": "Abdul Mueed",
+      "at": "2026-12-22T10:10:58.176Z"
+    },
+    {
+      "id": 22,
+      "complaintId": 1012,
+      "status": "Pending",
+      "remark": "Complaint submitted",
+      "by": "Abdul Mueed",
+      "at": "2026-12-22T10:11:26.139Z"
+    },
+    {
+      "id": 23,
+      "complaintId": 1012,
+      "status": "Resolved",
+      "remark": "",
+      "by": "Maintenance Admin",
+      "at": "2026-12-22T10:48:57.193Z"
+    },
+    {
+      "id": 24,
+      "complaintId": 1011,
+      "status": "In Progress",
+      "remark": "",
+      "by": "Maintenance Admin",
+      "at": "2026-12-22T10:49:01.769Z"
+    },
+    {
+      "id": 25,
+      "complaintId": 1011,
+      "status": "Resolved",
+      "remark": "",
+      "by": "Maintenance Admin",
+      "at": "2026-12-22T12:13:57.181Z"
+    },
+    {
+      "id": 26,
+      "complaintId": 1013,
+      "status": "Pending",
+      "remark": "Complaint submitted",
+      "by": "Abdul Mueed",
+      "at": "2026-12-22T12:17:53.362Z"
+    },
+    {
+      "id": 27,
+      "complaintId": 1013,
+      "status": "Resolved",
+      "remark": "",
+      "by": "Maintenance Admin",
+      "at": "2026-12-22T12:35:00.393Z"
+    },
+    {
+      "id": 28,
+      "complaintId": 1014,
+      "status": "Pending",
+      "remark": "Complaint submitted",
+      "by": "Abdul Mueed",
+      "at": "2026-12-22T12:36:05.070Z"
+    },
+    {
+      "id": 29,
+      "complaintId": 1014,
+      "status": "In Progress",
+      "remark": "the problem will be fixed it soon",
+      "by": "Maintenance Admin",
+      "at": "2026-12-22T12:36:32.780Z"
+    }
+  ]
+}

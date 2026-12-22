@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CampusCare – SPM Final-Term Project Management Report</title>
+<style>
+  @page { size: A4; margin: 25.4mm 25.4mm 22.9mm 25.4mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.15; color: #000; }
+  p { font-size: 12pt; text-align: justify; margin: 0 0 6pt; }
+  h1 { font-size: 14pt; font-weight: bold; margin: 12pt 0 8pt; break-after: avoid; }
+  h2 { font-size: 12pt; font-weight: bold; margin: 10pt 0 6pt; break-after: avoid; }
+  ul { margin: 0 0 6pt; padding: 0 0 0 0.5in; list-style: none; }
+  li { font-size: 12pt; text-align: justify; margin: 0 0 3pt; position: relative; }
+  li::before { content: "\25CF"; position: absolute; left: -0.25in; font-size: 9pt; top: 2pt; }
+  .label { font-weight: bold; text-align: left; margin: 6pt 0 4pt; break-after: avoid; }
+  .f { text-align: left; margin: 2pt 0; }
+  .wbs { text-align: left; margin: 0 0 2pt; }
+  .wbs.pkg { font-weight: bold; margin-top: 6pt; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0; }
+  th, td { border: 0.5pt solid #000; padding: 2pt 4pt; font-size: 10pt; text-align: left; vertical-align: top; }
+  th { background: #f2f2f2; font-weight: bold; }
+  tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  td.c, th.c { text-align: center; }
+  .after { height: 3pt; }
+  figure { margin: 6pt 0 0; text-align: center; break-inside: avoid; }
+  figure img, figure svg { display: block; margin: 0 auto 4pt; }
+  figure img { border: 0.5pt solid #999; }
+  figcaption { font-size: 10pt; text-align: center; margin: 0 0 10pt; }
+  .console td { background: #000; color: #e6e6e6; font: 8pt/1.25 "Courier New", monospace; white-space: pre; padding: 4pt 6pt; }
+  .cover { break-after: page; text-align: center; }
+  .cover p { font-size: 18pt; text-align: center; margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="cover">
+  <p style="margin:15pt 0 6pt"><b>SPM FINAL-TERM EXAMINATION (CSE-494)</b></p>
+  <p style="margin-bottom:6pt"><b>CampusCare: Campus Complaint and Maintenance Management System</b></p>
+  <p style="margin-bottom:15pt"><img src="../frontend/img/comsats-logo.png" alt="COMSATS University Islamabad logo" style="width:1.98in;height:1.98in"></p>
+  <p style="margin-bottom:10pt">&nbsp;</p>
+  <p style="margin-bottom:5pt"><b>Submitted By:</b></p>
+  <p style="margin-bottom:8pt">Student Name</p>
+  <p style="margin-bottom:5pt"><b>Registration No:</b></p>
+  <p style="margin-bottom:8pt">FA23-BSE-000</p>
+  <p style="margin-bottom:5pt"><b>Submitted To:</b></p>
+  <p style="margin-bottom:15pt">Sir Bilal Shabbir</p>
+  <p style="margin-bottom:5pt"><b>DEPARTMENT OF COMPUTER SCIENCE</b></p>
+  <p style="margin-bottom:5pt"><b>COMSATS UNIVERSITY ISLAMABAD</b></p>
+  <p style="margin-bottom:5pt"><b>SAHIWAL CAMPUS</b></p>
+</section>
+
+<!-- ===================== 1 ===================== -->
+<h1>1. Project Introduction and Initiation</h1>
+<h2>1.1 Project Introduction and Background</h2>
+<p>COMSATS University Islamabad, Sahiwal Campus, depends every day on shared facilities such as lecture rooms, computer laboratories, furniture, electrical fittings and campus Wi-Fi. When one fails, lectures and laboratory work stop, so problems must be reported clearly and fixed quickly.</p>
+<p>CampusCare, the Campus Complaint and Maintenance Management System, is a small locally hosted web application built within a strict 3-day project window. Students report facility problems and follow them until they are fixed, and the administrator manages every complaint and produces a summary report, without any cloud service, external API or AI tool. This report is the complete Software Project Management plan and closure record of the project, prepared for the CSE-494 Final-Term Examination (CLO-5), Fall-2026.</p>
+
+<h2>1.2 Problem Statement</h2>
+<p>At present, facility problems such as a dead projector, a broken lab PC, a damaged chair, a power failure or a weak Wi-Fi signal are reported verbally, through WhatsApp messages or in paper registers. Complaints are lost or duplicated, students never learn whether anyone is working on them, and the maintenance office has no record of which facilities fail most or which complaints are still open.</p>
+
+<h2>1.3 Project Objectives</h2>
+<p>The objectives are written in SMART form:</p>
+<ul>
+  <li><b>Specific:</b> deliver a working web application with 3 modules and 2 user roles (Student, Admin) on one local JSON database with 3 tables, covering six facility categories.</li>
+  <li><b>Measurable:</b> pass 100% of the formal test cases (including negative validation and role-access tests) and comply with all 12 Mandatory Project Limitations.</li>
+  <li><b>Achievable:</b> use free, proven local technology (Node.js 24 with only its built-in modules, a JSON file database and plain HTML, CSS and JavaScript) that needs no installation of extra packages.</li>
+  <li><b>Relevant:</b> directly solves campus maintenance tracking and demonstrates the CLO-5 project management skills of the course.</li>
+  <li><b>Time-bound:</b> complete initiation, planning, development, testing, documentation and demonstration within exactly 3 days (24 working hours).</li>
+</ul>
+
+<h2>1.4 Project Justification</h2>
+<p>A small local system removes paper registers and lost messages at zero cost, with no licence fee and no hosting bill. Keeping the scope to 3 modules and 3 database tables gives the campus immediate value (one complaint queue, visible status, accountable remarks and an instant summary) while keeping the technical risk low enough to finish inside the 3-day examination schedule.</p>
+<p>Students get a complaint number and a visible status, the administrator gets one queue instead of scattered messages, and the instructor sees every project management technique applied to real, working results.</p>
+
+<h2>1.5 Project Manager's Responsibilities</h2>
+<ul>
+  <li>Define and baseline the 3-day scope, WBS, schedule and budget, and enforce the 12 mandatory limitations.</li>
+  <li>Act as a servant leader and gatekeeper against scope creep, approving at most 2 additional features through Change Control.</li>
+  <li>Run the daily 15-minute morning and evening standups, monitor risks, resolve team conflicts and track Earned Value (PV, EV, AC).</li>
+  <li>Check the quality gates (positive and negative tests), keep the progress evidence, and deliver the final report and live demonstration.</li>
+</ul>
+
+<h2>1.6 Project Charter</h2>
+<table>
+  <colgroup><col style="width:26.6%"><col></colgroup>
+  <thead><tr><th>Charter element</th><th>Details</th></tr></thead>
+  <tr><td>Project title</td><td>CampusCare: Campus Complaint and Maintenance Management System</td></tr>
+  <tr><td>Project sponsor and evaluator</td><td>Mr. Bilal Shabbir Qaisar (Course Instructor, CSE-494)</td></tr>
+  <tr><td>Project manager</td><td>Student Lead / Software Project Manager (BSE 7th Semester, Batch FA23)</td></tr>
+  <tr><td>Duration and timeline</td><td>Strictly 3 days. Day 1: initiation, planning and database. Day 2: core modules. Day 3: summary report, testing and closure.</td></tr>
+  <tr><td>Authorized budget (BAC)</td><td>PKR 24,000 (24 hrs × PKR 1,000/hr blended academic team rate; PKR 0 software cost)</td></tr>
+  <tr><td>High-level scope</td><td>3 functional modules (Accounts and Access, Student Complaints, Admin Management and Summary); 2 roles; 6 facility categories; 1 JSON file database (3 tables).</td></tr>
+  <tr><td>Success criteria</td><td>Working localhost application, 100% compliance with the 12 exam limits, at least 3 passing test cases (including negative), complete PDF report.</td></tr>
+  <tr><td>Key constraints</td><td>3-day hard deadline; max 3 modules; max 2 roles; max 5 database tables; no AI, external APIs, cloud or payments; max 2 extra features.</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>1.7 Organizational Structure and Project Environment</h2>
+<p>The project runs under a projectized small-team structure inside the CUI Sahiwal Software Engineering academic environment. The Project Manager has full authority over task priority, integration order and limitation checks during the 3-day sprint, and reports directly to the Course Instructor (Sponsor). Development takes place offline on the team's Windows laptops using Node.js, Visual Studio Code and Google Chrome.</p>
+<p>The small team works on one goal under the Project Manager for all 3 days. The application needs no internet or shared server, and backups are kept on USB drives.</p>
+
+<h2>1.8 Project Team Composition and Responsibilities</h2>
+<table>
+  <colgroup><col style="width:24.4%"><col style="width:16.6%"><col></colgroup>
+  <thead><tr><th>Role</th><th>Assigned member</th><th>Primary responsibilities</th></tr></thead>
+  <tr><td>Project Manager and Scrum Lead</td><td>Member 1 (PM)</td><td>Charter, WBS, Gantt, EVM, risk register, change control, standups, final report and demo lead.</td></tr>
+  <tr><td>Backend and Database Developer</td><td>Member 2 (Dev-BE)</td><td>JSON database with 3 tables (backend/db.js), REST API and role checks (backend/routes.js), Module 3 logic.</td></tr>
+  <tr><td>Frontend Developer</td><td>Member 3 (Dev-FE)</td><td>Design system (css/style.css), sign-in, student and admin pages, Module 1 and Module 2 screens.</td></tr>
+  <tr><td>QA Engineer and Documentation Lead</td><td>Member 4 (QA/Doc)</td><td>Automated API and UI test scripts, negative test execution, screenshot evidence, progress log.</td></tr>
+</table>
+<div class="after"></div>
+
+<!-- ===================== 2 ===================== -->
+<h1>2. Project Scope Management</h1>
+<h2>2.1 Project Scope Statement</h2>
+<p>CampusCare delivers a locally hosted web application in which registered Students submit and follow complaints in six facility categories (Classroom, Laboratory, Furniture, Electricity, Internet and Other), and the Administrator views all complaints, updates their status with a remark, and generates a printable complaint summary report. It is delivered with source code in three folders (frontend, backend and database), the JSON database, automated tests and this Project Management Report, all within 3 days.</p>
+<p>Anything outside this boundary, such as notifications, photo uploads or a third role, is excluded in Section 2.3.</p>
+
+<h2>2.2 Functional and Non-Functional Requirements</h2>
+<table>
+  <colgroup><col style="width:10%"><col style="width:14.4%"><col></colgroup>
+  <thead><tr><th class="c">ID</th><th class="c">Type</th><th>Requirement description</th></tr></thead>
+  <tr><td class="c">FR-01</td><td class="c">Functional</td><td>Students create an account with name, registration number, email and password; duplicate emails are refused.</td></tr>
+  <tr><td class="c">FR-02</td><td class="c">Functional</td><td>Users sign in, reach their own dashboard and stay signed in until they sign out.</td></tr>
+  <tr><td class="c">FR-03</td><td class="c">Functional</td><td>Students submit a complaint with category, title, location, priority and description and receive a number from #1001.</td></tr>
+  <tr><td class="c">FR-04</td><td class="c">Functional</td><td>Students view and filter only their own complaints and read the admin remark and history.</td></tr>
+  <tr><td class="c">FR-05</td><td class="c">Functional</td><td>The administrator views all complaints and updates the status (Pending, In Progress, Resolved, Rejected) with a remark.</td></tr>
+  <tr><td class="c">FR-06</td><td class="c">Functional</td><td>The administrator generates a summary report (totals by status and category, resolution rate) and prints it as PDF.</td></tr>
+  <tr><td class="c">NFR-01</td><td class="c">Non-functional</td><td>Offline autonomy: no external APIs, CDNs, web fonts, AI libraries or internet connection at runtime.</td></tr>
+  <tr><td class="c">NFR-02</td><td class="c">Non-functional</td><td>Security: SHA-256 password hashes; server-side role checks (HTTP 403 for students on admin actions); HTML-escaped user text.</td></tr>
+  <tr><td class="c">NFR-03</td><td class="c">Non-functional</td><td>Data integrity: every change is saved to database/db.json immediately and survives a server restart.</td></tr>
+  <tr><td class="c">NFR-04</td><td class="c">Non-functional</td><td>Usability and performance: responses under 100 ms; responsive down to a 390 px phone; clear validation messages.</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>2.3 In-Scope and Out-of-Scope Features</h2>
+<p class="label">In scope (approved baseline and 2 additional features)</p>
+<ul>
+  <li>2-role sign-in and student registration (student, admin).</li>
+  <li>Module 1: Accounts and Access (register, sign in, sign out).</li>
+  <li>Module 2: Student Complaints (submit and track complaints).</li>
+  <li>Module 3: Admin Management and Summary (status update, summary report).</li>
+  <li>Additional Feature 1 (CR-01): search and multi-filter on the complaint lists.</li>
+  <li>Additional Feature 2 (CR-02): status history timeline (status_updates table).</li>
+</ul>
+<p class="label">Out of scope (explicitly excluded)</p>
+<ul>
+  <li>AI/ML auto-categorization, chatbots or the ChatGPT API.</li>
+  <li>Cloud hosting (AWS/Firebase) or external REST APIs and CDNs.</li>
+  <li>Online payment gateways or billing modules.</li>
+  <li>Email/SMS/WhatsApp notification gateways.</li>
+  <li>A technician or third role, or a native Android/iOS app.</li>
+  <li>File or photo uploads that need an extra storage subsystem.</li>
+</ul>
+
+<h2>2.4 Work Breakdown Structure (WBS)</h2>
+<p>The WBS breaks CampusCare (1.0) into five work packages and twenty lowest-level work items. Each activity in the schedule (Section 3) maps to one of these items.</p>
+<p class="wbs pkg">1.0 CampusCare: Campus Complaint and Maintenance Management System</p>
+<p class="wbs pkg">1.1 Initiation and Planning</p>
+<p class="wbs">1.1.1 Project selection and charter</p>
+<p class="wbs">1.1.2 Limitation and scope baseline</p>
+<p class="wbs">1.1.3 WBS, Gantt and budget</p>
+<p class="wbs">1.1.4 Risk, quality and communication plans</p>
+<p class="wbs pkg">1.2 Design and Database</p>
+<p class="wbs">1.2.1 3-table JSON database design</p>
+<p class="wbs">1.2.2 Data layer and default admin account</p>
+<p class="wbs">1.2.3 Token sign-in and role checks</p>
+<p class="wbs">1.2.4 Design system and shared stylesheet</p>
+<p class="wbs pkg">1.3 Development (3 Modules)</p>
+<p class="wbs">1.3.1 Module 1: Accounts and Access</p>
+<p class="wbs">1.3.2 Module 2: Student Complaints</p>
+<p class="wbs">1.3.3 Status history timeline (CR-02)</p>
+<p class="wbs">1.3.4 Module 3: Admin Management and Summary (CR-01)</p>
+<p class="wbs pkg">1.4 Testing and Evidence</p>
+<p class="wbs">1.4.1 Positive functional tests</p>
+<p class="wbs">1.4.2 Negative and role-access tests</p>
+<p class="wbs">1.4.3 Screenshot capture</p>
+<p class="wbs">1.4.4 Daily progress record</p>
+<p class="wbs pkg">1.5 Deployment and Closure</p>
+<p class="wbs">1.5.1 Local run verification</p>
+<p class="wbs">1.5.2 Clean database and README</p>
+<p class="wbs">1.5.3 Complete PM report PDF</p>
+<p class="wbs">1.5.4 Final demo and sign-off</p>
+<div class="after"></div>
+
+<h2>2.5 Project Deliverables</h2>
+<ul>
+  <li>Complete Project Management Report (PDF).</li>
+  <li>Working CampusCare web application (started with npm start).</li>
+  <li>Source code in the frontend/, backend/ and database/ folders.</li>
+  <li>Local database file (database/db.json) with the users, complaints and status_updates tables.</li>
+  <li>Progress record, automated test scripts, screenshots and README.md with run steps.</li>
+</ul>
+
+<h2>2.6 Scope Validation and Scope Control</h2>
+<p><b>Scope validation:</b> every deliverable is checked against the requirements (FR-01 to FR-06, NFR-01 to NFR-04) and the 12 exam limitations during the daily evening review. A module is accepted only when it works live and its related tests pass.</p>
+<p><b>Scope control:</b> any proposed enhancement goes through formal Change Control (Section 12.3). The Change Control Board caps additional features at 2 and rejects any change that breaks the 3-day deadline or the limitations. Change request CR-03 (email notifications) was rejected for this reason.</p>
+
+<h2>2.7 Limitations Imposed on the Project</h2>
+<p>The examination paper sets 12 mandatory limitations. The table shows how each one is applied and verified in CampusCare.</p>
+<table>
+  <colgroup><col style="width:5%"><col style="width:27.7%"><col><col style="width:12.2%"></colgroup>
+  <thead><tr><th class="c">#</th><th>Mandatory limitation</th><th>Project implementation and verification</th><th class="c">Status</th></tr></thead>
+  <tr><td class="c">1</td><td>Completed within exactly 3 days</td><td>Planned and executed over 3 days (24 working hours across Day 1 to Day 3).</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">2</td><td>Maximum of 3 main functional modules</td><td>Exactly 3 modules: Accounts and Access, Student Complaints, Admin Management and Summary.</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">3</td><td>Only one type of database used</td><td>Single local JSON file database (database/db.json).</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">4</td><td>Maximum of 2 user roles</td><td>Strictly 2 roles checked on the server for every request: student and admin.</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">5</td><td>Maximum of 5 database tables</td><td>3 tables: users, complaints, status_updates.</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">6</td><td>No AI, ML, ChatGPT API or automation tools</td><td>No AI/ML packages or automation services; plain deterministic JavaScript.</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">7</td><td>No payment gateway, external APIs or cloud</td><td>100% offline localhost; no external CDN, fonts, scripts or cloud endpoints; zero npm packages.</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">8</td><td>At least 3 working functionalities</td><td>Register/sign in, submit complaint, track complaints, update status, generate summary report.</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">9</td><td>Students develop and demonstrate themselves</td><td>Short, commented codebase and README.md for the live walkthrough.</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">10</td><td>Maximum 2 additional features</td><td>Exactly 2 added: CR-01 (search and filter) and CR-02 (status history timeline).</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">11</td><td>Maintain progress record and evidence</td><td>Daily progress record, test logs and screenshots preserved.</td><td class="c">Compliant</td></tr>
+  <tr><td class="c">12</td><td>At least 3 test cases, including 1 negative</td><td>12 automated API test cases (5 negative, 7 positive) plus a 76-check UI click test.</td><td class="c">Compliant</td></tr>
+</table>
+<div class="after"></div>
+
+<!-- ===================== 3 ===================== -->
+<h1>3. Project Time Management</h1>
+<h2>3.1 Project Activities, Resources and Durations</h2>
+<p>The WBS work packages were broken into 14 activities (A1 to A14) spread over 24.0 project hours in 3 consecutive days of 8 working hours. The table lists every activity with its predecessor, the resources assigned and its estimated duration. FS means Finish-to-Start and SS means Start-to-Start.</p>
+<table>
+  <colgroup><col style="width:6.6%"><col style="width:33.3%"><col style="width:13.6%"><col style="width:19.9%"><col style="width:12.2%"><col></colgroup>
+  <thead><tr><th class="c">ID</th><th>Activity</th><th class="c">Predecessor</th><th>Resource(s)</th><th class="c">Duration</th><th class="c">Path</th></tr></thead>
+  <tr><td class="c">A1</td><td>Project selection and problem framing</td><td class="c">-</td><td>PM, Full Team</td><td class="c">1.0 h</td><td class="c">Critical</td></tr>
+  <tr><td class="c">A2</td><td>Project charter and RACI matrix setup</td><td class="c">A1 (FS)</td><td>PM</td><td class="c">1.0 h</td><td class="c">Critical</td></tr>
+  <tr><td class="c">A3</td><td>Requirements and 12-limitation mapping</td><td class="c">A2 (FS)</td><td>PM, QA/Doc</td><td class="c">1.5 h</td><td class="c">Critical</td></tr>
+  <tr><td class="c">A4</td><td>WBS, schedule, cost and risk baseline</td><td class="c">A3 (FS)</td><td>PM</td><td class="c">2.0 h</td><td class="c">Critical</td></tr>
+  <tr><td class="c">A5</td><td>3-table JSON database and data layer</td><td class="c">A4 (FS)</td><td>Dev-BE</td><td class="c">2.0 h</td><td class="c">Critical</td></tr>
+  <tr><td class="c">A6</td><td>Design system and shared stylesheet</td><td class="c">A5 (FS)</td><td>Dev-FE</td><td class="c">3.0 h</td><td class="c">Non-critical</td></tr>
+  <tr><td class="c">A7</td><td>Module 1: Accounts, token sign-in and role checks</td><td class="c">A5 (FS)</td><td>Dev-BE</td><td class="c">1.5 h</td><td class="c">Critical</td></tr>
+  <tr><td class="c">A8</td><td>Module 2: Student complaint submission and tracking</td><td class="c">A7 (FS)</td><td>Dev-FE, Dev-BE</td><td class="c">3.0 h</td><td class="c">Critical</td></tr>
+  <tr><td class="c">A9</td><td>Status history timeline (status_updates)</td><td class="c">A8 (SS+1h)</td><td>Dev-BE</td><td class="c">2.0 h</td><td class="c">Non-critical</td></tr>
+  <tr><td class="c">A10</td><td>Module 3: Admin queue and status update</td><td class="c">A8 (FS)</td><td>Dev-BE, Dev-FE</td><td class="c">4.0 h</td><td class="c">Critical</td></tr>
+  <tr><td class="c">A11</td><td>Module 3: Summary report, search and filters</td><td class="c">A10 (FS)</td><td>Dev-FE</td><td class="c">3.0 h</td><td class="c">Critical</td></tr>
+  <tr><td class="c">A12</td><td>Progress record and screenshot evidence</td><td class="c">A11 (SS+2h)</td><td>QA/Doc</td><td class="c">2.0 h</td><td class="c">Non-critical</td></tr>
+  <tr><td class="c">A13</td><td>Automated positive/negative tests and fixes</td><td class="c">A11 (FS)</td><td>QA/Doc, Dev-BE</td><td class="c">3.0 h</td><td class="c">Critical</td></tr>
+  <tr><td class="c">A14</td><td>Final closure, demo script and PDF sign-off</td><td class="c">A12, A13 (FS)</td><td>PM, Full Team</td><td class="c">2.0 h</td><td class="c">Critical</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>3.2 Activity Sequencing and Dependencies</h2>
+<p>Most activities follow Finish-to-Start links, because each build step needs the previous one: the database (A5) must exist before sign-in (A7), and sign-in must exist before students can submit complaints (A8). Two activities use Start-to-Start links (A9, A12) and one runs in parallel (A6) so that they overlap with the main path.</p>
+<p class="label">Critical path</p>
+<p class="f">A1 → A2 → A3 → A4 → A5 → A7 → A8 → A10 → A11 → A13 → A14</p>
+<p class="f">Total = 1.0 + 1.0 + 1.5 + 2.0 + 2.0 + 1.5 + 3.0 + 4.0 + 3.0 + 3.0 + 2.0 = 24.0 hours (zero float)</p>
+<p>A6 (design system), A9 (status history) and A12 (screenshots and progress record) are non-critical because they run in parallel with the main path, so a delay in them does not move the end date as long as they finish before A14.</p>
+<p>The main path follows how the system is built: the database and sign-in come first because every module needs them, the admin work (A10) needs submitted complaints, the summary report (A11) reads the data the other modules create, and testing (A13) covers all modules together.</p>
+
+<h2>3.3 Resource Estimates</h2>
+<ul>
+  <li><b>Project Manager (PM):</b> A1, A2, A3, A4 and A14 (charter, scope, baselines, final closure).</li>
+  <li><b>Backend developer (Dev-BE):</b> A5, A7, A8, A9, A10 and A13 (database, sign-in, API, status history, admin update, bug fixes).</li>
+  <li><b>Frontend developer (Dev-FE):</b> A6, A8, A10 and A11 (design system, pages, dashboards and the summary report).</li>
+  <li><b>QA and documentation (QA/Doc):</b> A3, A12 and A13 (requirements mapping, screenshots and progress record, test scripts).</li>
+  <li><b>Full team:</b> A1 and A14 (project selection and final sign-off).</li>
+</ul>
+<p>All work uses the team's own laptops (Windows 11) and free software, so no extra equipment is needed.</p>
+
+<h2>3.4 Duration Estimates</h2>
+<p>Durations were estimated bottom-up for each activity (see the table in Section 3.1). The critical activities add up to exactly 24.0 hours, which fits the 3 days × 8 hours window with no spare time on the critical path. The most uncertain activity, A13 (testing and fixes), was given a 3-point PERT estimate in Section 6.3 to size the Day 3 buffer.</p>
+<p>Planning (A1 to A4) takes 5.5 hours, so Day 1 also finishes the database (A5). The largest activity is the admin queue (A10, 4.0 hours), which combines the complaint table, details drawer and status update.</p>
+
+<h2>3.5 Gantt Chart</h2>
+<figure><svg id="gantt" width="595" height="306"></svg><figcaption>Figure 1: 3-day project schedule and Gantt chart (critical path in red, parallel work in blue)</figcaption></figure>
+
+<h2>3.6 Three-Day Project Schedule</h2>
+<table>
+  <colgroup><col style="width:7.8%"><col style="width:16.6%"><col><col style="width:23.3%"></colgroup>
+  <thead><tr><th class="c">Day</th><th>Time window</th><th>Planned activities and milestones</th><th>Gate review</th></tr></thead>
+  <tr><td class="c">Day 1</td><td>09:00 – 17:00<br>(Hours 0–8)</td><td>A1–A4 (initiation, charter, scope, WBS, risk baseline), A5 (3-table JSON database and data layer), start A7 (sign-in).</td><td>M1: Baseline and database locked</td></tr>
+  <tr><td class="c">Day 2</td><td>09:00 – 17:00<br>(Hours 8–16)</td><td>Finish A7, run A6 (design system), A8 (Module 2: student complaints), A9 (status history), A10 (admin queue and update).</td><td>M2: Modules 1 and 2 working + EVM check</td></tr>
+  <tr><td class="c">Day 3</td><td>09:00 – 17:00<br>(Hours 16–24)</td><td>A11 (summary report and filters), A12 (screenshots and progress log), A13 (automated tests and fixes), A14 (closure and PDF).</td><td>M3: 100% test pass and final submission</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>3.7 Controlling Schedule Delays</h2>
+<ul>
+  <li><b>Short twice-daily checkpoints:</b> 15-minute morning and evening standups catch blockers within 4 hours instead of letting delays grow overnight.</li>
+  <li><b>Fast-tracking parallel paths:</b> the design system (A6), the status history (A9) and screenshot documentation (A12) run at the same time as the critical path.</li>
+  <li><b>Scope boxing (de-scoping buffer):</b> the additional features CR-01 and CR-02 are optional. If the critical-path modules slip past Hour 16, optional work is frozen immediately to protect the core delivery.</li>
+  <li><b>Trigger-based action:</b> a trigger such as "Module 2 incomplete by Day 2, 12:00" starts the risk response for schedule slippage (R2).</li>
+</ul>
+
+<!-- ===================== 4 ===================== -->
+<h1>4. Project Cost Management</h1>
+<h2>4.1 Project Development Cost Estimate</h2>
+<p>The project uses free software (Node.js, Visual Studio Code, Google Chrome) and the team's own laptops, so direct software licence and hosting costs are PKR 0. Costs are estimated bottom-up from labour hours, valuing student developer time at an academic benchmark rate of PKR 1,000 per hour over 24 planned effort hours.</p>
+<p>Each WBS work package was given its own effort estimate and the estimates were added up to the project total. Since the only real cost is the team's time, the cost estimate and the schedule are directly linked: one planned hour on the schedule equals PKR 1,000 on the budget.</p>
+<table>
+  <colgroup><col style="width:31%"><col style="width:11.1%"><col style="width:14.4%"><col style="width:12.2%"><col></colgroup>
+  <thead><tr><th>WBS category</th><th>Planned effort</th><th>Rate</th><th>Estimated cost</th><th>Notes</th></tr></thead>
+  <tr><td>1.1 Initiation and SPM planning</td><td>5.5 hrs</td><td>PKR 1,000 / hr</td><td>PKR 5,500</td><td>Charter, WBS, schedule, risk and quality plans</td></tr>
+  <tr><td>1.2 Database and sign-in foundation</td><td>3.5 hrs</td><td>PKR 1,000 / hr</td><td>PKR 3,500</td><td>3-table JSON database, data layer, role checks</td></tr>
+  <tr><td>1.3 Development (3 modules + UI)</td><td>10.0 hrs</td><td>PKR 1,000 / hr</td><td>PKR 10,000</td><td>Modules 1, 2, 3 and the HTML/CSS/JS pages</td></tr>
+  <tr><td>1.4 QA testing and evidence</td><td>3.0 hrs</td><td>PKR 1,000 / hr</td><td>PKR 3,000</td><td>Automated tests, negative checks, screenshots</td></tr>
+  <tr><td>1.5 Deployment, closure and report</td><td>2.0 hrs</td><td>PKR 1,000 / hr</td><td>PKR 2,000</td><td>Clean database, README, final PDF assembly</td></tr>
+  <tr><td>Software licences and local hosting</td><td>-</td><td>Open source</td><td>PKR 0</td><td>Node.js 24, VS Code, Google Chrome</td></tr>
+  <tr><td><b>Cost baseline (BAC)</b></td><td><b>24.0 hrs</b></td><td>-</td><td><b>PKR 24,000</b></td><td>Approved performance measurement baseline</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>4.2 Project Budget</h2>
+<p>The budget is the cost baseline (BAC) of PKR 24,000 plus the reserves in Section 4.3, which gives a total authorized funding ceiling of PKR 27,600.</p>
+
+<h2>4.3 Contingency and Management Reserves</h2>
+<table>
+  <colgroup><col style="width:24.4%"><col style="width:15.5%"><col style="width:12.2%"><col></colgroup>
+  <thead><tr><th>Budget component</th><th>Percentage</th><th>Amount</th><th>Purpose and authority</th></tr></thead>
+  <tr><td>Cost baseline (BAC)</td><td>100%</td><td>PKR 24,000</td><td>Baseline against which Earned Value (EV) is measured.</td></tr>
+  <tr><td>Contingency reserve</td><td>10% of BAC</td><td>PKR 2,400</td><td>Covers known-unknowns (for example debugging sign-in or a damaged database file); controlled by the PM.</td></tr>
+  <tr><td>Management reserve</td><td>5% of BAC</td><td>PKR 1,200</td><td>Covers unknown-unknowns (for example laptop failure); controlled by the Sponsor.</td></tr>
+  <tr><td><b>Total project budget</b></td><td>115%</td><td><b>PKR 27,600</b></td><td>Total authorized funding ceiling (excluding PKR 0 open-source tools).</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>4.4 Cost Control</h2>
+<ul>
+  <li>All work stays offline on free tools, which prevents unbudgeted API or hosting costs.</li>
+  <li>Effort hours are logged daily against the WBS work packages and compared with the baseline.</li>
+  <li>Any variance above ±5% triggers task rebalancing by the PM.</li>
+  <li>The contingency reserve is released only by the PM for known risks; the management reserve needs Sponsor approval.</li>
+</ul>
+
+<h2>4.5 Earned Value Management (EVM) Example</h2>
+<p>At the end of Day 2 (Hour 16 of 24) the team compared cost and schedule performance with the baseline of BAC = PKR 24,000.</p>
+<p class="label">Inputs</p>
+<p class="f">PV = (16 / 24) × PKR 24,000 = 0.6667 × PKR 24,000 = PKR 16,000</p>
+<p class="f">EV = 70% × PKR 24,000 = PKR 16,800 (Modules 1 and 2 done ahead of plan)</p>
+<p class="f">AC = 15.5 hrs × PKR 1,000 = PKR 15,500</p>
+<p class="label">Results</p>
+<table>
+  <colgroup><col style="width:28.8%"><col style="width:14.4%"><col style="width:28%"><col></colgroup>
+  <thead><tr><th>Metric</th><th>Formula</th><th>Calculation</th><th>Interpretation</th></tr></thead>
+  <tr><td>Cost Variance (CV)</td><td>EV − AC</td><td>16,800 − 15,500 = +PKR 1,300</td><td>Positive: under budget</td></tr>
+  <tr><td>Schedule Variance (SV)</td><td>EV − PV</td><td>16,800 − 16,000 = +PKR 800</td><td>Positive: ahead of schedule</td></tr>
+  <tr><td>Cost Performance Index (CPI)</td><td>EV / AC</td><td>16,800 / 15,500 = 1.08</td><td>Above 1.0: PKR 1.08 earned per PKR 1.00 spent</td></tr>
+  <tr><td>Schedule Performance Index (SPI)</td><td>EV / PV</td><td>16,800 / 16,000 = 1.05</td><td>Above 1.0: progressing at 105% of planned pace</td></tr>
+  <tr><td>Estimate at Completion (EAC)</td><td>BAC / CPI</td><td>24,000 / 1.084 = PKR 22,143</td><td>Projected final cost is PKR 1,857 under BAC</td></tr>
+</table>
+<div class="after"></div>
+<p>At Hour 16 the team had earned PKR 16,800 of value while spending only PKR 15,500, so each rupee spent produced PKR 1.08 of work (CPI = 1.08). It had also earned PKR 800 more than planned, so it was running at 105% of the planned pace (SPI = 1.05). At this rate the project will finish at about PKR 22,143, below the PKR 24,000 baseline.</p>
+<figure><svg id="evm" width="557" height="282"></svg><figcaption>Figure 2: Earned Value Management performance curve at the Day 2 checkpoint (CPI = 1.08, SPI = 1.05)</figcaption></figure>
+
+<!-- ===================== 5 ===================== -->
+<h1>5. Project Quality Management</h1>
+<h2>5.1 Project Quality Standards</h2>
+<ul>
+  <li><b>ISO/IEC 25010 software quality model:</b> Functional suitability (all 3 modules verified), Security (SHA-256 hashing, server-side role checks), Reliability (immediate saves) and Maintainability (three clean folders).</li>
+  <li><b>Coding and testing standards:</b> camelCase JavaScript, a comment at the top of every file, no unused code, and IEEE 829-style test cases with mandatory negative coverage.</li>
+</ul>
+
+<h2>5.2 Quality Assurance (QA) Plan</h2>
+<p>Quality assurance is process-oriented: it prevents defects by controlling how the work is done.</p>
+<ul>
+  <li>Keep the clean three-folder architecture (frontend, backend, database) and one shared stylesheet.</li>
+  <li>Peer code review before merging each module on Day 1 to Day 3.</li>
+  <li>Verify that no HTML or CSS file refers to an external CDN, font or API.</li>
+  <li>Daily compliance audit against the 12 Mandatory Limitations.</li>
+</ul>
+
+<h2>5.3 Quality Control (QC) Plan</h2>
+<p>Quality control is product-oriented: it finds defects in the delivered work.</p>
+<ul>
+  <li>Run the automated API tests after every module change, on an isolated copy.</li>
+  <li>Verify server-side validation and the HTTP 400/401/403/409 status codes.</li>
+  <li>Inspect the database file, the table count (at most 5) and the summary totals.</li>
+  <li>Run the UI click test that presses every button on both dashboards.</li>
+</ul>
+
+<h2>5.4 Test Cases</h2>
+<p>Twelve test cases were executed, including five negative tests (the examination needs at least 3 test cases with 1 negative).</p>
+<p>TC-01 to TC-05 cover registration and sign-in (FR-01, FR-02), TC-06 and TC-07 complaint submission (FR-03), TC-08 and TC-09 the status update (FR-05), and TC-10 to TC-12 data protection (FR-04, NFR-02).</p>
+<table>
+  <colgroup><col style="width:8.5%"><col style="width:24%"><col style="width:27.7%"><col><col style="width:9%"></colgroup>
+  <thead><tr><th class="c">Test ID</th><th>Scenario and type</th><th>Input / action</th><th>Expected outcome</th><th class="c">Status</th></tr></thead>
+  <tr><td class="c">TC-01</td><td>Registration (positive)</td><td>Ali Raza, FA23-BSE-012, valid email</td><td>HTTP 201, account created</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-02</td><td>Duplicate email (negative)</td><td>Register again with the same email</td><td>HTTP 409, refused</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-03</td><td>Wrong password (negative)</td><td>Valid email, wrong password</td><td>HTTP 401; no session</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-04</td><td>Student sign-in (positive)</td><td>Credentials from TC-01</td><td>HTTP 200, student dashboard</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-05</td><td>Admin sign-in (positive)</td><td>Adminpanel@gmail.com / Admin123</td><td>HTTP 200, admin dashboard</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-06</td><td>Empty fields (negative)</td><td>Blank title and description</td><td>HTTP 400; nothing saved</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-07</td><td>Complaint submission (positive)</td><td>Classroom, "Projector not working"</td><td>HTTP 201, #1001 saved as Pending</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-08</td><td>Status update (positive)</td><td>Admin sets #1001 to In Progress</td><td>HTTP 200, history entry added</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-09</td><td>Student updates status (negative)</td><td>Update sent with a student token</td><td>HTTP 403 Forbidden</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-10</td><td>Own complaints only (positive)</td><td>Ali Raza loads his list</td><td>Only his 3 complaints</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-11</td><td>All complaints (positive)</td><td>Admin loads the list</td><td>All 10 complaints</td><td class="c">PASS</td></tr>
+  <tr><td class="c">TC-12</td><td>No sign-in (negative)</td><td>Request with no token</td><td>HTTP 401</td><td class="c">PASS</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>5.5 Prioritization Matrix and PDPC</h2>
+<p>The prioritization matrix scores each quality area against weighted criteria (score 1 to 5, weighted score in brackets). The sign-in and role-check area ranks first, so it received the earliest and strongest test coverage.</p>
+<table>
+  <colgroup><col style="width:22.2%"><col style="width:8.9%"><col style="width:17.2%"><col style="width:17.2%"><col style="width:17.2%"><col></colgroup>
+  <thead><tr><th>Criterion</th><th>Weight</th><th>Core submission and update</th><th>Sign-in, roles and validation</th><th>Summary report</th><th>UI polish</th></tr></thead>
+  <tr><td>Exam mandate compliance</td><td>40%</td><td>5 (2.00)</td><td>5 (2.00)</td><td>5 (2.00)</td><td>3 (1.20)</td></tr>
+  <tr><td>Defect risk reduction</td><td>35%</td><td>4 (1.40)</td><td>5 (1.75)</td><td>3 (1.05)</td><td>2 (0.70)</td></tr>
+  <tr><td>User experience impact</td><td>25%</td><td>5 (1.25)</td><td>4 (1.00)</td><td>4 (1.00)</td><td>4 (1.00)</td></tr>
+  <tr><td><b>Weighted priority score</b></td><td>100%</td><td>4.65 (Rank 2)</td><td>4.75 (Rank 1)</td><td>4.05 (Rank 3)</td><td>2.90 (Rank 4)</td></tr>
+</table>
+<div class="after"></div>
+<p class="label">Process Decision Program Chart (PDPC): failure modes for the 3-day delivery</p>
+<p><b>Goal: a zero-defect CampusCare demonstration on Day 3.</b></p>
+<ul>
+  <li><b>Sub-step 1, database setup:</b> potential problem is more than 5 tables or a damaged db.json file. Countermeasure selected: freeze the 3-table design in backend/db.js and keep a clean backup copy.</li>
+  <li><b>Sub-step 2, sign-in and modules:</b> potential problem is a student reaching admin actions or blank data being saved. Countermeasure selected: server-side role and input checks, verified by negative tests TC-03, TC-06, TC-09 and TC-12.</li>
+  <li><b>Sub-step 3, offline packaging:</b> potential problem is missing internet breaking external fonts or libraries. Countermeasure selected: system fonts, inline SVG icons and a local logo.</li>
+</ul>
+
+<!-- ===================== 6 ===================== -->
+<h1>6. Project Risk Management</h1>
+<h2>6.1 Risk Identification and Risk Register</h2>
+<p>Six project risks were identified during initiation. Each is scored with Probability (P) and Impact (I) on a 1 to 5 scale, and Risk Score = P × I (Low: 1–6, Medium: 8–12, High: 15–25).</p>
+<table>
+  <colgroup><col style="width:6.6%"><col><col style="width:6.6%"><col style="width:6.6%"><col style="width:13.3%"><col style="width:12%"></colgroup>
+  <thead><tr><th class="c">ID</th><th>Risk description</th><th class="c">P</th><th class="c">I</th><th class="c">Score</th><th class="c">Owner</th></tr></thead>
+  <tr><td class="c">R1</td><td>Scope creep violating the max of 3 modules or max of 2 extra features</td><td class="c">4</td><td class="c">4</td><td class="c">16 (High)</td><td class="c">PM</td></tr>
+  <tr><td class="c">R2</td><td>3-day schedule slippage on Module 3 integration</td><td class="c">3</td><td class="c">5</td><td class="c">15 (High)</td><td class="c">PM</td></tr>
+  <tr><td class="c">R3</td><td>Damaged db.json file or accidental data loss during the live demo</td><td class="c">3</td><td class="c">4</td><td class="c">12 (Medium)</td><td class="c">Dev-BE</td></tr>
+  <tr><td class="c">R4</td><td>Role-check or sign-in defect letting a student into admin actions</td><td class="c">3</td><td class="c">3</td><td class="c">9 (Medium)</td><td class="c">QA</td></tr>
+  <tr><td class="c">R5</td><td>Developer laptop crash or power outage</td><td class="c">2</td><td class="c">4</td><td class="c">8 (Medium)</td><td class="c">All</td></tr>
+  <tr><td class="c">R6</td><td>Minor layout variance across browsers and phone screens during the demo</td><td class="c">2</td><td class="c">2</td><td class="c">4 (Low)</td><td class="c">Dev-FE</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>6.2 Qualitative Risk Analysis</h2>
+<p>The 5×5 probability and impact matrix places R1 and R2 in the high zone, R3, R4 and R5 in the medium zone and R6 in the low zone. R1 (scope creep) and R2 (schedule slippage) therefore get the most management attention.</p>
+<p>For example, R1 has a probability of 4 (likely) because a course project invites extra ideas, and an impact of 4 because breaking the module or feature limit would violate the exam rules, so its score is 4 × 4 = 16. R2 has a lower probability of 3 but the highest impact of 5, because missing the 3-day deadline fails the project, so its score is 3 × 5 = 15.</p>
+<figure><svg id="risk" width="538" height="340"></svg><figcaption>Figure 3: Qualitative 5×5 risk probability × impact matrix plotting R1 to R6</figcaption></figure>
+
+<h2>6.3 Quantitative Risk Analysis (Major Risk R2)</h2>
+<p>R2 (3-day integration slippage) is the major schedule risk. It was analyzed with Expected Monetary Value (EMV) and a 3-point PERT estimate.</p>
+<p class="label">EMV calculation (P = 30%)</p>
+<p class="f">Rework cost if R2 occurs = 6 extra developer hours × PKR 1,000/hr = PKR 6,000</p>
+<p class="f">Grade penalty risk valued at PKR 5,000 equivalent</p>
+<p class="f">Total exposure = PKR 6,000 + PKR 5,000 = PKR 11,000</p>
+<p class="f">EMV(R2) = Probability × Impact = 0.30 × PKR 11,000 = PKR 3,300</p>
+<p>The EMV of PKR 3,300 is covered by the PKR 2,400 contingency reserve plus the PKR 1,200 management reserve (PKR 3,600 in total).</p>
+<p class="label">3-point PERT estimate for Testing and Fixes (A13)</p>
+<p class="f">O = 2.0 h, M = 3.0 h, P = 5.5 h</p>
+<p class="f">Expected duration = (O + 4M + P) / 6 = (2.0 + 4 × 3.0 + 5.5) / 6 = 3.25 hrs</p>
+<p class="f">Standard deviation = (P − O) / 6 = (5.5 − 2.0) / 6 = 0.58 hrs</p>
+<p>The 0.58 h standard deviation and the 3.25 h expected duration support keeping a buffer in the Day 3 plan.</p>
+
+<h2>6.4 Risk Response Strategies</h2>
+<table>
+  <colgroup><col style="width:6.6%"><col style="width:18.8%"><col></colgroup>
+  <thead><tr><th class="c">ID</th><th>Strategy</th><th>Response action</th></tr></thead>
+  <tr><td class="c">R1</td><td>Avoid</td><td>Strict Change Control Board gate; freeze the backlog after CR-01 and CR-02.</td></tr>
+  <tr><td class="c">R2</td><td>Mitigate</td><td>Twice-daily standups, parallel design and documentation work, drop optional polish if behind.</td></tr>
+  <tr><td class="c">R3</td><td>Mitigate</td><td>Clean backup copy of the database; tests run only on an isolated copy.</td></tr>
+  <tr><td class="c">R4</td><td>Mitigate</td><td>Server-side token and role checks; negative tests TC-09 and TC-12.</td></tr>
+  <tr><td class="c">R5</td><td>Transfer / Mitigate</td><td>Frequent USB backups and redundant team copies.</td></tr>
+  <tr><td class="c">R6</td><td>Accept / Mitigate</td><td>Standard Flexbox/Grid CSS tested in Chrome, Edge and on a phone.</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>6.5 Risk Monitoring</h2>
+<p>Risks are reviewed in every morning and evening standup against defined triggers (for example, "Module 2 incomplete by Day 2, 12:00" triggers the R2 response). Secondary risks are recorded in the progress record; for example, DEF-06 (sign-out after a server restart) was fixed on Day 3.</p>
+
+<!-- ===================== 7 ===================== -->
+<h1>7. Project Human Resource Management</h1>
+<h2>7.1 Project Team Roles</h2>
+<p>The four roles are the Project Manager and Scrum Lead, the Backend and Database Developer, the Frontend Developer, and the QA Engineer and Documentation Lead. Their responsibilities are listed in Section 1.8, and the roles follow the folder structure so members do not edit the same files.</p>
+
+<h2>7.2 Responsibility Assignment Matrix (RACI)</h2>
+<p>R = Responsible, A = Accountable, C = Consulted, I = Informed.</p>
+<table>
+  <colgroup><col style="width:44.6%"><col><col><col><col></colgroup>
+  <thead><tr><th>Deliverable / activity</th><th>PM</th><th>Dev-BE</th><th>Dev-FE</th><th>QA / Doc</th></tr></thead>
+  <tr><td>Project charter, WBS, schedule and EVM</td><td>R / A</td><td>C</td><td>C</td><td>I</td></tr>
+  <tr><td>3-table JSON database and data layer</td><td>A</td><td>R</td><td>C</td><td>I</td></tr>
+  <tr><td>Module 1: Accounts and Access</td><td>A</td><td>R</td><td>C</td><td>C</td></tr>
+  <tr><td>Module 2: Student Complaints</td><td>A</td><td>C</td><td>R</td><td>C</td></tr>
+  <tr><td>Module 3: Admin queue and status update</td><td>A</td><td>R</td><td>C</td><td>C</td></tr>
+  <tr><td>Module 3: Summary report</td><td>A</td><td>C</td><td>R</td><td>C</td></tr>
+  <tr><td>Automated test scripts and negative tests</td><td>A</td><td>C</td><td>I</td><td>R</td></tr>
+  <tr><td>Progress record, screenshots and final PDF</td><td>A</td><td>I</td><td>I</td><td>R</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>7.3 Resource Acquisition</h2>
+<p>Team members were pre-assigned from the BSE 7th Semester (FA23) batch according to complementary strengths in JavaScript and Node.js, HTML/CSS design and software testing. Everyone uses a personal laptop that already has Node.js and Chrome installed, so no physical resources had to be acquired.</p>
+<p>Each person could take a role without training time, and the assignments were fixed on Day 1 in the RACI matrix.</p>
+
+<h2>7.4 Team Development and Management</h2>
+<p>Team development follows the Tuckman model, compressed into the 3 days:</p>
+<ul>
+  <li><b>Forming:</b> Day 1 morning, when the charter and roles were agreed.</li>
+  <li><b>Storming:</b> agreeing the database tables, the API format and the module boundaries.</li>
+  <li><b>Norming:</b> shared stylesheet, helper script and naming conventions agreed by Day 1 evening.</li>
+  <li><b>Performing:</b> parallel execution across Day 2 and Day 3.</li>
+</ul>
+<p>The team is managed through the twice-daily standups, the RACI matrix and the progress log, with the PM removing blockers as they appear.</p>
+
+<h2>7.5 Conflict Management</h2>
+<p>Conflicts are handled with the Thomas-Kilmann approach. Technical disagreements, such as SQLite versus a JSON file database, are first settled by Collaborating / Problem-Solving, which chose the JSON file because it needs no installation and keeps the code short. If no consensus is reached within 15 minutes, the PM makes the final decision.</p>
+
+<!-- ===================== 8 ===================== -->
+<h1>8. Project Communications Management</h1>
+<h2>8.1 Communication Management Plan</h2>
+<table>
+  <colgroup><col style="width:21%"><col style="width:25.5%"><col style="width:20%"><col style="width:18%"><col></colgroup>
+  <thead><tr><th>Stakeholder</th><th>Information needed</th><th>Channel / format</th><th>Frequency</th><th>Owner</th></tr></thead>
+  <tr><td>Course Instructor (Mr. Bilal Shabbir Qaisar)</td><td>Scope compliance, PM report, working demo, test proof</td><td>Final PDF report, live demo</td><td>At submission / checkpoints</td><td>PM</td></tr>
+  <tr><td>Development team</td><td>Task status, blockers, API and database contracts, test results</td><td>In-person standups and progress log</td><td>Twice daily (09:00 and 17:00)</td><td>PM</td></tr>
+  <tr><td>Campus admin / maintenance office</td><td>Usability walkthrough, admin login, summary report</td><td>README and UI walkthrough</td><td>Day 3 closure</td><td>QA/Doc</td></tr>
+  <tr><td>IT / lab support staff</td><td>Setup needs for offline local execution</td><td>Run steps in README</td><td>Day 1 and before demo</td><td>Dev-BE</td></tr>
+  <tr><td>University students</td><td>How to register, submit a complaint and track its status</td><td>UI walkthrough</td><td>Day 3 closure</td><td>QA/Doc</td></tr>
+  <tr><td>Departmental exam cell</td><td>Compliance with the Fall-2026 exam format and limitations</td><td>Final PDF report</td><td>At submission</td><td>PM</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>8.2 Stakeholders and Communication Requirements</h2>
+<p>All six stakeholders from Section 9 appear in Section 8.1 with their requirement: the sponsor wants compliance proof and a demo, the team needs task status, the maintenance office and students need a walkthrough, IT staff need setup steps, and the exam cell needs the final report.</p>
+
+<h2>8.3 Communicating Project Progress</h2>
+<p>Progress is communicated through 15-minute standups that are logged in the daily progress record together with the EVM metrics (CPI and SPI). The sponsor receives the status at each checkpoint and in the final report. The sample report below is the actual Day 2 evening status report.</p>
+
+<h2>8.4 Sample Progress Report</h2>
+<table>
+  <colgroup><col style="width:24.4%"><col></colgroup>
+  <thead><tr><th>Sample project progress report</th><th>Day 2 checkpoint (Hour 16 of 24)</th></tr></thead>
+  <tr><td>Project</td><td>CampusCare (CSE-494)</td></tr>
+  <tr><td>Reporting period</td><td>Day 2 (09:00 – 17:00)</td></tr>
+  <tr><td>Status</td><td>GREEN (on track)</td></tr>
+  <tr><td>EVM</td><td>CPI 1.08 | SPI 1.05</td></tr>
+  <tr><td>Completed this period</td><td>Design system and shared stylesheet (A6); student complaint pages and validation (A8); status history timeline (A9); admin queue and status update (A10).</td></tr>
+  <tr><td>Planned next period (Day 3)</td><td>Complete the summary report and filters (A11), run the automated tests (A13), capture screenshots (A12), compile the final PDF (A14).</td></tr>
+  <tr><td>Issues / risks</td><td>No open blockers. R1 (scope creep) mitigated by freezing the backlog after CR-01 and CR-02.</td></tr>
+</table>
+<div class="after"></div>
+
+<!-- ===================== 9 ===================== -->
+<h1>9. Project Stakeholder Management</h1>
+<h2>9.1 Stakeholder Identification and Register</h2>
+<p>Six stakeholders were identified. Power and Interest are scored from 1 to 10.</p>
+<table>
+  <colgroup><col style="width:5.5%"><col style="width:21%"><col style="width:16.6%"><col style="width:8.9%"><col style="width:10%"><col><col style="width:12.2%"></colgroup>
+  <thead><tr><th class="c">ID</th><th>Stakeholder</th><th>Role / category</th><th>Power</th><th>Interest</th><th>Expectation / requirement</th><th>Strategy</th></tr></thead>
+  <tr><td class="c">S1</td><td>Mr. Bilal Shabbir Qaisar</td><td>Course instructor / sponsor</td><td>High (9)</td><td>High (9)</td><td>100% limitation compliance, CLO-5 rigor, working demo</td><td>Manage closely</td></tr>
+  <tr><td class="c">S2</td><td>Project manager and dev team</td><td>Internal execution team</td><td>High (7)</td><td>High (8)</td><td>Clear tasks, zero blockers, timely completion</td><td>Manage closely</td></tr>
+  <tr><td class="c">S3</td><td>Campus admin / maintenance office</td><td>Primary admin user</td><td>High (6)</td><td>High (7)</td><td>Fast complaint queue, status update, summary report</td><td>Manage closely</td></tr>
+  <tr><td class="c">S4</td><td>IT / lab support staff</td><td>Environment enabler</td><td>High (6)</td><td>Low (3)</td><td>Offline local execution without campus network issues</td><td>Keep satisfied</td></tr>
+  <tr><td class="c">S5</td><td>University students</td><td>Primary end users</td><td>Low (3)</td><td>High (8)</td><td>Simple complaint form and visible status tracking</td><td>Keep informed</td></tr>
+  <tr><td class="c">S6</td><td>Departmental exam cell</td><td>Academic governance</td><td>Low (2)</td><td>Low (2)</td><td>Adherence to the standard Fall-2026 exam format</td><td>Monitor</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>9.2 Power / Interest Analysis</h2>
+<figure><svg id="power" width="451" height="278"></svg><figcaption>Figure 4: Stakeholder power / interest matrix (S1 to S6)</figcaption></figure>
+<ul>
+  <li><b>Manage closely (high power, high interest):</b> S1 Instructor, S2 Team, S3 Campus Admin.</li>
+  <li><b>Keep satisfied (high power, low interest):</b> S4 IT / Lab Support Staff.</li>
+  <li><b>Keep informed (low power, high interest):</b> S5 University Students.</li>
+  <li><b>Monitor (low power, low interest):</b> S6 Departmental Exam Cell.</li>
+</ul>
+
+<h2>9.3 Stakeholder Engagement and Monitoring</h2>
+<p>An engagement assessment matrix was used to track attitudes. S1 (Instructor) and S2 (Team) stayed Supportive / Leading through Days 1 to 3. S3 (Campus Admin) and S5 (Students) moved from Neutral to Supportive after Day 3 acceptance testing, because the status badges were clear and the summary report needs one click. Engagement is monitored at the twice-daily standups and at each checkpoint.</p>
+<p>The strategies follow the grid: the instructor, the team and the campus admin get close and frequent contact, IT/lab staff are kept satisfied by making sure the application runs offline on any lab machine, students are kept informed through the simple tracking page, and the exam cell is only monitored.</p>
+
+<!-- ===================== 10 ===================== -->
+<h1>10. Project Procurement Management</h1>
+<h2>10.1 Required Hardware, Software and Development Resources</h2>
+<table>
+  <colgroup><col style="width:16.6%"><col><col style="width:27.7%"></colgroup>
+  <thead><tr><th>Category</th><th>Resource</th><th>Source / cost</th></tr></thead>
+  <tr><td>Hardware</td><td>Existing team laptops (Windows 11, x64, 8–16 GB RAM) and a USB flash drive for backup</td><td>Already owned / PKR 0</td></tr>
+  <tr><td>Software</td><td>Node.js 24 (built-in http, fs, path and crypto modules only), Visual Studio Code, Google Chrome / Microsoft Edge</td><td>Open source / free</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>10.2 Is Procurement Required?</h2>
+<p>No paid procurement is required. Limitations 6 and 7 prohibit cloud services, external APIs and paid automation or AI tools, so a make / in-house decision with free tools was selected, with PKR 0 external procurement cost.</p>
+<p>Nothing is bought, rented or contracted, and even npm packages were avoided, which removes vendor delays and licence problems.</p>
+
+<h2>10.3 Procurement Plan</h2>
+<ul>
+  <li>Use only free tools with open-source licences (MIT or similar).</li>
+  <li>Install the tools on the existing laptops before Day 1 work starts.</li>
+  <li>Keep USB backup copies of the installers and of the project files.</li>
+  <li>Any new tool request goes through Change Control before it is added.</li>
+</ul>
+
+<h2>10.4 Possible Vendors and Selection Criteria</h2>
+<p>Even with PKR 0 procurement, three candidate technology stacks ("vendor options") were scored on weighted criteria: offline capability (35%), 3-day speed (30%), limitation fit (25%) and cost (10%). Scores are 1 to 5, with the weighted value in brackets.</p>
+<table>
+  <colgroup><col style="width:28.8%"><col style="width:12.2%"><col style="width:12.2%"><col style="width:12.2%"><col style="width:11.1%"><col style="width:9%"><col></colgroup>
+  <thead><tr><th>Candidate stack</th><th>Offline (35%)</th><th>3-day speed (30%)</th><th>Limit fit (25%)</th><th>Cost (10%)</th><th>Total</th><th>Decision</th></tr></thead>
+  <tr><td>Node.js (built-in modules) + JSON file</td><td>5 (1.75)</td><td>5 (1.50)</td><td>5 (1.25)</td><td>5 (0.50)</td><td>5.00</td><td>Selected</td></tr>
+  <tr><td>Python + Flask + SQLite</td><td>5 (1.75)</td><td>4 (1.20)</td><td>4 (1.00)</td><td>5 (0.50)</td><td>4.45</td><td>Rejected (extra packages)</td></tr>
+  <tr><td>Firebase / cloud SaaS backend</td><td>1 (0.35)</td><td>4 (1.20)</td><td>1 (0.25)</td><td>3 (0.30)</td><td>2.10</td><td>Disqualified (violates limit 7)</td></tr>
+</table>
+<div class="after"></div>
+
+<!-- ===================== 11 ===================== -->
+<h1>11. Agile Project Management</h1>
+<h2>11.1 Selected Approach</h2>
+<p>The selected approach is Scrumban.</p>
+<h2>11.2 Why Scrumban Was Selected</h2>
+<p>Scrumban combines the daily timeboxed cadence and sprint goals of Scrum with the visual workflow board and strict work-in-progress (WIP) limits of Kanban. Pure Waterfall is too rigid for quick UI and validation changes, and a full 2-week Scrum sprint does not fit a 3-day deadline. Scrumban gives daily predictability, and the WIP limit of 2 tasks per developer makes sure modules are finished completely before new work starts.</p>
+
+<h2>11.3 Three-Day Task Board</h2>
+<p>The board has one column for the scope-capped backlog and one for each day. Items are marked Done only when they work and pass their checks, and frozen items stay visible as a scope reminder.</p>
+<table>
+  <colgroup><col><col><col><col></colgroup>
+  <thead><tr><th>Backlog / scope cap</th><th>Day 1: Foundation (Done)</th><th>Day 2: Core build (Done)</th><th>Day 3: QA and closure (Done)</th></tr></thead>
+  <tr><td>Frozen: email alerts (out of scope)</td><td>Charter, WBS and risk register</td><td>Design system and shared stylesheet</td><td>Module 3: Summary report (CR-01 filters)</td></tr>
+  <tr><td>Frozen: photo uploads (out of scope)</td><td>3-table JSON database and data layer</td><td>Module 2: Student complaints</td><td>12 automated API tests and UI click test</td></tr>
+  <tr><td>CR-01: Search and filter (approved)</td><td>Module 1: Sign-in and role checks</td><td>Module 3: Admin queue and update</td><td>Live UI screenshots</td></tr>
+  <tr><td>CR-02: Status history (approved)</td><td></td><td>Status history timeline (CR-02)</td><td>Final PM PDF and README</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>11.4 Agile Mindset and Servant Leadership</h2>
+<p>The Agile mindset in this project means working software over heavy paperwork, quick feedback from a working build every evening, and short daily inspection of progress. As a servant leader, the PM does not give orders from above. Instead the PM removes environment and design blockers, protects the team from scope creep and lets the developers decide how to build their own modules.</p>
+
+<h2>11.5 Managing Uncertainty and Changing Requirements</h2>
+<ul>
+  <li>Uncertainty is absorbed through a prioritized, groomed backlog.</li>
+  <li>The WIP limit of 2 stops half-finished work from piling up.</li>
+  <li>Optional enhancements are isolated behind CR-01 and CR-02, so the core functionality is never endangered.</li>
+  <li>Every new idea goes through Change Control; CR-03 (email notifications) was rejected because it broke limitation 7.</li>
+</ul>
+
+<h2>11.6 Suitability of a Hybrid Approach</h2>
+<p>A hybrid approach (predictive governance with Agile Scrumban execution) is highly suitable and was in effect used here. The fixed academic constraints (3-day deadline, budget and 12 exam limits) need predictive up-front chartering and baselines, while coding and UI validation benefit from iterative daily delivery.</p>
+
+<!-- ===================== 12 ===================== -->
+<h1>12. Project Execution, Monitoring and Closing</h1>
+<h2>12.1 Project Execution</h2>
+<p>The system was built with Node.js 24 and plain HTML, CSS and JavaScript in three folders: backend (server.js, routes.js, db.js), frontend (pages, stylesheet and scripts) and database (db.json). It starts with npm start at http://localhost:3000. Execution followed the 3-day schedule:</p>
+<ul>
+  <li><b>Day 1:</b> charter, WBS, scope baseline and risk register; 3-table JSON database and data layer; token sign-in and role checks.</li>
+  <li><b>Day 2:</b> design system and pages, Module 2 (student complaints), status history and the admin queue with status update.</li>
+  <li><b>Day 3:</b> summary report and filters, automated tests, screenshots, progress record, final PDF and README.</li>
+</ul>
+<p>Work was controlled with Scrumban, twice-daily standups, peer code review and the daily compliance check against the 12 limitations.</p>
+
+<h2>12.2 Actual Progress Against the Planned Schedule</h2>
+<p>Actual progress slightly outpaced the Day 2 baseline (70% actual versus 67% planned) and reached 100% on Day 3.</p>
+<p>The actual line was within two percentage points of the plan on Day 1 (31% versus 33% on Day 1 evening) and ahead of the plan from Day 2 midday onward, so the project stayed on schedule and finished at 100% on Day 3.</p>
+<table>
+  <colgroup><col style="width:35.7%"><col><col><col></colgroup>
+  <thead><tr><th>Checkpoint</th><th>Planned cumulative %</th><th>Actual cumulative %</th><th>Variance</th></tr></thead>
+  <tr><td>Day 1 morning (initiation and DB)</td><td>15%</td><td>15%</td><td>0</td></tr>
+  <tr><td>Day 1 evening (sign-in and UI base)</td><td>33%</td><td>31%</td><td>−2</td></tr>
+  <tr><td>Day 2 midday (Module 2)</td><td>50%</td><td>52%</td><td>+2</td></tr>
+  <tr><td>Day 2 evening (admin queue)</td><td>67%</td><td>70%</td><td>+3</td></tr>
+  <tr><td>Day 3 midday (summary and tests)</td><td>88%</td><td>90%</td><td>+2</td></tr>
+  <tr><td>Day 3 final (closure and PDF)</td><td>100%</td><td>100%</td><td>0</td></tr>
+</table>
+<div class="after"></div>
+<figure><svg id="progress" width="557" height="266"></svg><figcaption>Figure 5: Planned versus actual cumulative completion (%) across the 3-day project window</figcaption></figure>
+
+<h2>12.3 Change Management and Integrated Change Control</h2>
+<p>All scope changes follow a lightweight 4-step Change Control Board (CCB) workflow: (1) log the change request, (2) assess the impact on the 3-day timeline and the 12 exam limits, (3) approve or reject (maximum 2 additional features), and (4) update the baseline.</p>
+<table>
+  <colgroup><col style="width:7.8%"><col style="width:31%"><col style="width:25.8%"><col style="width:18.8%"><col></colgroup>
+  <thead><tr><th class="c">CR ID</th><th>Requested enhancement</th><th>Limitation check</th><th>Schedule impact</th><th>CCB decision</th></tr></thead>
+  <tr><td class="c">CR-01</td><td>Search and multi-filter on the student and admin complaint lists</td><td>1 of 2 allowed extras; 0 new tables; offline</td><td>+1.5 h (within Day 3 slack)</td><td>Approved</td></tr>
+  <tr><td class="c">CR-02</td><td>Status history timeline with who, when and remark</td><td>2 of 2 allowed extras; uses the 3rd table (≤ 5)</td><td>+2.0 h in parallel (A9)</td><td>Approved</td></tr>
+  <tr><td class="c">CR-03</td><td>Email notification when a status changes</td><td>Needs an external email service (violates limitation 7)</td><td>Not applicable</td><td>Rejected</td></tr>
+  <tr><td class="c">CR-04</td><td>Own admin login (Adminpanel@gmail.com)</td><td>Configuration change, not a feature</td><td>+0.25 h</td><td>Approved</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>12.4 Screenshots of the Working Application</h2>
+<figure><img src="screenshots/01-login.png" style="width:5.2in" alt=""><figcaption>Figure 6: Screen 1: Sign-in page with the CampusCare and COMSATS branding (Module 1)</figcaption></figure>
+<figure><img src="screenshots/04-student-dashboard.png" style="width:5.2in" alt=""><figcaption>Figure 7: Screen 2: Module 2, student dashboard with status counts and filters</figcaption></figure>
+<figure><img src="screenshots/05-new-complaint.png" style="width:5.2in" alt=""><figcaption>Figure 8: Screen 3: Module 2, facility complaint submission form</figcaption></figure>
+<figure><img src="screenshots/06-validation-error.png" style="width:5.2in" alt=""><figcaption>Figure 9: Screen 4: Negative test case TC-06, empty complaint rejected by the server (HTTP 400)</figcaption></figure>
+<figure><img src="screenshots/08-admin-dashboard.png" style="width:5.2in" alt=""><figcaption>Figure 10: Screen 5: Module 3, admin complaint queue with search and filters</figcaption></figure>
+<figure><img src="screenshots/09-admin-update.png" style="width:3.3in" alt=""><figcaption>Figure 11: Screen 6: Module 3, status update with remark and status history timeline</figcaption></figure>
+<figure><img src="screenshots/10-summary-report.png" style="width:4.6in" alt=""><figcaption>Figure 12: Screen 7: Module 3, complaint summary report (status and category breakdown, resolution rate, print / PDF)</figcaption></figure>
+
+<h2>12.5 Test Results</h2>
+<p>The command node api_test.js was run on Day 3 after the final edits, on an isolated copy with a fresh database. All 12 of 12 test cases passed in 0.62 seconds, and the UI click test passed 76 of 76 checks.</p>
+<table class="console"><tr><td>&gt; node api_test.js
+TC-01 register_valid_student ........... 201 PASS
+TC-02 register_duplicate_email ......... 409 PASS
+TC-03 login_wrong_password ............. 401 PASS
+TC-04 login_valid_student .............. 200 PASS
+TC-05 login_admin ...................... 200 PASS
+TC-06 submit_empty_fields .............. 400 PASS
+TC-07 submit_valid_complaint ........... 201 PASS
+TC-08 admin_update_status .............. 200 PASS
+TC-09 student_update_blocked ........... 403 PASS
+TC-10 student_sees_own_only ............ 200 PASS
+TC-11 admin_sees_all ................... 200 PASS
+TC-12 no_token_blocked ................. 401 PASS
+=========== 12 passed in 0.62s ===========</td></tr></table>
+<div class="after"></div>
+
+<h2>12.6 Final Project Closure Report</h2>
+<p>The project is closed because every deliverable was handed over and verified. The work finished within the 3-day window, all 12 tests passed and the final cost of PKR 23,250 was PKR 750 below the PKR 24,000 baseline, so the contingency and management reserves were not used.</p>
+<table>
+  <colgroup><col style="width:32.1%"><col><col style="width:14.4%"></colgroup>
+  <thead><tr><th>Closure checklist item</th><th>Verification evidence</th><th>Status</th></tr></thead>
+  <tr><td>All 3 functional modules operational</td><td>All three modules verified live</td><td>Accepted</td></tr>
+  <tr><td>12 mandatory limitations compliance</td><td>3 days, 3 modules, 1 database (JSON file), 3 tables, 2 roles, 0 AI/cloud, 2 extras</td><td>100% verified</td></tr>
+  <tr><td>Database and source deliverables</td><td>frontend/, backend/ and database/db.json with README</td><td>Delivered</td></tr>
+  <tr><td>Automated tests (including negative)</td><td>12/12 API tests passed (5 negative); UI test 76/76</td><td>Verified</td></tr>
+  <tr><td>Final cost and schedule performance</td><td>Completed in 23.25 hrs (within 3 days); final cost PKR 23,250 against a PKR 24,000 BAC</td><td>Closed</td></tr>
+</table>
+<div class="after"></div>
+
+<h2>12.7 Lessons Learned and Future Improvements</h2>
+<p class="label">Lessons learned</p>
+<ul>
+  <li>Locking the 3-table database design on Day 1 prevented integration problems across the modules.</li>
+  <li>Running tests on an isolated copy is essential: tests that reset the live database once signed real users out, which led to defect DEF-06.</li>
+  <li>Enforcing strict WIP limits and rejecting limitation-breaking ideas (CR-03) protected the 3-day deadline.</li>
+</ul>
+<p class="label">Future improvements (post-exam roadmap)</p>
+<p>These items need authorization outside the current limitations:</p>
+<ul>
+  <li>Role-based maintenance technician dispatch.</li>
+  <li>Email notifications on status changes.</li>
+  <li>Photo attachment uploads for damaged campus equipment.</li>
+</ul>
+
+<script>
+/* charts drawn as inline SVG so the report stays offline and self-contained */
+const NS = 'http://www.w3.org/2000/svg';
+const FONT = 'Segoe UI, Arial, sans-serif';
+function el(svg, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e); return e;
+}
+function txt(svg, x, y, s, o = {}) { return el(svg, 'text', { x, y, 'font-family': FONT, 'font-size': o.size || 8, fill: o.fill || '#1f2937', 'font-weight': o.bold ? 700 : 400, 'text-anchor': o.anchor || 'start', ...(o.rot ? { transform: `rotate(-90 ${x} ${y})` } : {}) }, s); }
+function title(svg, s, w) { txt(svg, w / 2, 14, s, { size: 10.5, bold: true, fill: '#13294b', anchor: 'middle' }); }
+
+/* Figure 1: Gantt */
+(() => {
+  const s = document.getElementById('gantt'), L = 190, R = 580, T = 26, rowH = 18;
+  const acts = [['A1: Project Selection & Initiation',0,1,1],['A2: Project Charter & Team RACI Setup',1,1,1],['A3: Requirements & 12-Limitation Mapping',2,1.5,1],['A4: WBS, Schedule, Cost & Risk Baseline',3.5,2,1],['A5: 3-Table JSON Database & Data Layer',5.5,2,1],['A6: Design System & Shared Stylesheet',8,3,0],['A7: Module 1 - Sign-in & Role Checks',7.5,1.5,1],['A8: Module 2 - Student Complaints',9,3,1],['A9: Status History Timeline',13,2,0],['A10: Module 3 - Admin Queue & Update',12,4,1],['A11: Module 3 - Summary Report & Filters',16,3,1],['A12: Progress Record & Screenshots',18,2,0],['A13: Automated Tests & Bug Fixes',19,3,1],['A14: Final Closure, Demo & PDF Sign-off',22,2,1]];
+  const x = h => L + h * (R - 20 - L) / 24, B = T + acts.length * rowH + 6;
+  title(s, '3-Day Project Schedule & Gantt Chart (24 Working Hours)', 595);
+  el(s, 'rect', { x: L, y: T - 4, width: R - L, height: B - T + 4, fill: 'none', stroke: '#c9d2e0' });
+  [['Day 1','0h',0],['Day 1','4h',4],['Day 1 End','8h',8],['Day 2','12h',12],['Day 2 End','16h',16],['Day 3','20h',20],['Day 3 End','24h',24]].forEach(([a,b,h]) => {
+    el(s, 'line', { x1: x(h), x2: x(h), y1: T - 4, y2: B, stroke: h % 8 === 0 && h ? '#6b7280' : '#d1d5db', 'stroke-dasharray': h % 8 === 0 && h ? '3 2' : '1 2', 'stroke-width': h === 24 ? 1.4 : 0.8 });
+    txt(s, x(h), B + 10, a, { anchor: 'middle', size: 7.5 }); txt(s, x(h), B + 19, b, { anchor: 'middle', size: 7.5 });
+  });
+  acts.forEach(([n, st, d, c], i) => {
+    const y = T + i * rowH;
+    txt(s, L - 5, y + 9, n, { anchor: 'end', size: 7.5 });
+    el(s, 'rect', { x: x(st), y: y + 2, width: x(st + d) - x(st), height: 10, fill: c ? '#dc3a3a' : '#3471e6', stroke: '#1e293b', 'stroke-width': 0.4 });
+    txt(s, x(st + d) + 4, y + 10, d.toFixed(1) + 'h', { bold: true, size: 7 });
+  });
+  el(s, 'rect', { x: R - 132, y: T, width: 128, height: 28, fill: '#fff', stroke: '#d1d5db' });
+  [['Critical Path Activity','#dc3a3a'],['Parallel / Non-Critical Activity','#3471e6']].forEach(([n, c], i) => { el(s, 'rect', { x: R - 127, y: T + 5 + i * 11, width: 14, height: 6, fill: c }); txt(s, R - 108, T + 11 + i * 11, n, { size: 7 }); });
+})();
+
+/* Figure 2: EVM */
+(() => {
+  const s = document.getElementById('evm'), L = 55, R = 545, T = 28, B = 240;
+  const x = h => L + 20 + h * (R - L - 40) / 24, y = v => B - 8 - v * (B - T - 20) / 27000;
+  title(s, 'Earned Value Management (EVM) Performance Curve - Day 2 Checkpoint', 557);
+  el(s, 'rect', { x: L, y: T, width: R - L, height: B - T, fill: 'none', stroke: '#c9d2e0' });
+  for (let v = 0; v <= 25000; v += 5000) { el(s, 'line', { x1: L, x2: R, y1: y(v), y2: y(v), stroke: '#d1d5db', 'stroke-dasharray': '1 2' }); txt(s, L - 4, y(v) + 3, v.toLocaleString(), { anchor: 'end', size: 7.5 }); }
+  [['Start','(Hr 0)',0],['Day 1 End','(Hr 8)',8],['Day 2 Checkpoint','(Hr 16)',16],['Day 3 End','(Hr 24)',24]].forEach(([a,b,h]) => { el(s, 'line', { x1: x(h), x2: x(h), y1: T, y2: B, stroke: '#d1d5db', 'stroke-dasharray': '1 2' }); txt(s, x(h), B + 11, a, { anchor: 'middle', size: 7.5 }); txt(s, x(h), B + 20, b, { anchor: 'middle', size: 7.5 }); });
+  txt(s, 14, (T + B) / 2, 'Cumulative Value (PKR)', { rot: true, anchor: 'middle', bold: true, size: 8, fill: '#13294b' });
+  const line = (pts, c, w, dash) => el(s, 'polyline', { points: pts.map(([h, v]) => x(h) + ',' + y(v)).join(' '), fill: 'none', stroke: c, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': dash } : {}) });
+  line([[0,0],[8,8000],[16,16000],[24,24000]], '#1f4e8c', 2, '6 3');
+  line([[0,0],[8,7900],[16,16800]], '#178a3e', 2.4);
+  line([[0,0],[8,7800],[16,15500]], '#dc2626', 2);
+  [[0,0],[8,8000],[16,16000],[24,24000]].forEach(([h,v]) => el(s, 'circle', { cx: x(h), cy: y(v), r: 3, fill: '#1f4e8c' }));
+  el(s, 'rect', { x: x(16) - 3.5, y: y(16800) - 3.5, width: 7, height: 7, fill: '#178a3e' });
+  el(s, 'path', { d: `M${x(16)} ${y(15500) - 4} l4 7 h-8z`, fill: '#dc2626' });
+  txt(s, x(16), y(16800) - 8, 'EV: 16,800', { bold: true, fill: '#178a3e', anchor: 'middle', size: 7.5 });
+  txt(s, x(16) + 18, y(16000) + 2, 'PV: 16,000', { bold: true, fill: '#1f4e8c', size: 7.5 });
+  txt(s, x(16), y(15500) + 14, 'AC: 15,500', { bold: true, fill: '#dc2626', anchor: 'middle', size: 7.5 });
+  txt(s, x(24), y(24000) + 12, '24,000', { fill: '#1f4e8c', anchor: 'middle', size: 7 });
+  el(s, 'rect', { x: x(11.2), y: T + 24, width: 125, height: 34, rx: 3, fill: '#effbf2', stroke: '#16a34a' });
+  ['Day 2 Checkpoint:','CPI = 1.08 (Under Budget)','SPI = 1.05 (Ahead of Schedule)'].forEach((t, i) => txt(s, x(11.2) + 5, T + 34 + i * 10, t, { bold: true, size: 7.5, fill: '#13294b' }));
+  el(s, 'rect', { x: L + 6, y: T + 6, width: 205, height: 38, fill: '#fff', stroke: '#d1d5db' });
+  [['Planned Value (PV) - Baseline BAC = PKR 24,000','#1f4e8c'],['Earned Value (EV) @ Day 2 = PKR 16,800','#178a3e'],['Actual Cost (AC) @ Day 2 = PKR 15,500','#dc2626']].forEach(([n, c], i) => { el(s, 'line', { x1: L + 11, x2: L + 27, y1: T + 15 + i * 11, y2: T + 15 + i * 11, stroke: c, 'stroke-width': 2.5 }); txt(s, L + 32, T + 18 + i * 11, n, { size: 7.5 }); });
+})();
+
+/* Figure 3: risk matrix */
+(() => {
+  const s = document.getElementById('risk'), L = 62, T = 26, C = 90, Rh = 52;
+  title(s, 'Qualitative Risk Assessment Matrix (Probability x Impact)', 538);
+  const zone = v => v >= 15 ? '#fecaca' : v >= 8 ? '#fed7aa' : v >= 5 ? '#fef9c3' : '#dcfce7';
+  for (let i = 1; i <= 5; i++) for (let p = 1; p <= 5; p++) {
+    const xx = L + (p - 1) * C, yy = T + (5 - i) * Rh;
+    el(s, 'rect', { x: xx, y: yy, width: C, height: Rh, fill: zone(p * i) });
+    txt(s, xx + C / 2, yy + Rh / 2 - 8, p * i, { anchor: 'middle', fill: '#9ca3af', size: 7.5 });
+  }
+  el(s, 'rect', { x: L, y: T, width: 5 * C, height: 5 * Rh, fill: 'none', stroke: '#c9d2e0' });
+  ['1 Negl.','2 Minor','3 Mod.','4 Major','5 Critical'].forEach((n, i) => txt(s, L - 5, T + (4 - i) * Rh + Rh / 2 + 3, n, { anchor: 'end', size: 7.5 }));
+  ['Rare','Unlikely','Moderate','Likely','Very Likely'].forEach((n, i) => { txt(s, L + i * C + C / 2, T + 5 * Rh + 11, i + 1, { anchor: 'middle', size: 7.5 }); txt(s, L + i * C + C / 2, T + 5 * Rh + 20, n, { anchor: 'middle', size: 7.5 }); });
+  txt(s, L + 2.5 * C, T + 5 * Rh + 33, 'Probability Score', { anchor: 'middle', bold: true, fill: '#13294b', size: 8 });
+  txt(s, 14, T + 2.5 * Rh, 'Impact Score', { rot: true, anchor: 'middle', bold: true, fill: '#13294b', size: 8 });
+  [['R1',4,4,'Scope Creep'],['R2',3,5,'3-Day Schedule Slip'],['R3',3,4,'Database File Loss'],['R4',3,3,'Role / Sign-in Defect'],['R5',2,4,'Laptop Failure'],['R6',2,2,'UI Layout Variance']].forEach(([id, p, i, n]) => {
+    const cx = L + (p - 1) * C + C / 2, cy = T + (5 - i) * Rh + 12;
+    el(s, 'circle', { cx, cy, r: 6, fill: '#13294b' });
+    el(s, 'rect', { x: cx - 42, y: cy + 10, width: 84, height: 22, rx: 2, fill: '#fff', 'fill-opacity': 0.9, stroke: '#94a3b8' });
+    txt(s, cx, cy + 19, `${id} (P=${p}, I=${i} -> ${p * i})`, { anchor: 'middle', bold: true, size: 6.6 });
+    txt(s, cx, cy + 28, n, { anchor: 'middle', bold: true, size: 6.6 });
+  });
+})();
+
+/* Figure 4: power / interest */
+(() => {
+  const s = document.getElementById('power'), L = 40, T = 24, W = 400, H = 220;
+  const x = v => L + v * W / 10, y = v => T + H - v * H / 10;
+  title(s, 'Stakeholder Power / Interest Analysis Grid', 451);
+  [[0,5,5,10,'#dbeafe','KEEP SATISFIED','(High Power, Low Interest)','#1e40af',1],[5,5,10,10,'#fde2e2','MANAGE CLOSELY','(High Power, High Interest)','#991b1b',1],[0,0,5,5,'#f1f5f9','MONITOR','(Low Power, Low Interest)','#475569',0],[5,0,10,5,'#fef9c3','KEEP INFORMED','(Low Power, High Interest)','#92400e',0]].forEach(([a,b,c,d,f,n1,n2,tc,top]) => {
+    el(s, 'rect', { x: x(a), y: y(d), width: x(c) - x(a), height: y(b) - y(d), fill: f });
+    const ty = top ? y(d) + 12 : y(b) - 16;
+    txt(s, (x(a) + x(c)) / 2, ty, n1, { anchor: 'middle', bold: true, fill: tc, size: 7.5 }); txt(s, (x(a) + x(c)) / 2, ty + 9, n2, { anchor: 'middle', bold: true, fill: tc, size: 7.5 });
+  });
+  el(s, 'line', { x1: x(5), x2: x(5), y1: y(0), y2: y(10), stroke: '#475569', 'stroke-width': 1.2 });
+  el(s, 'line', { x1: x(0), x2: x(10), y1: y(5), y2: y(5), stroke: '#475569', 'stroke-width': 1.2 });
+  el(s, 'rect', { x: L, y: T, width: W, height: H, fill: 'none', stroke: '#c9d2e0' });
+  for (let v = 0; v <= 10; v += 2) { txt(s, x(v), y(0) + 10, v, { anchor: 'middle', size: 7.5 }); txt(s, L - 4, y(v) + 3, v, { anchor: 'end', size: 7.5 }); }
+  txt(s, L + W / 2, y(0) + 22, 'Interest Level (1 - 10)', { anchor: 'middle', bold: true, fill: '#13294b', size: 8 });
+  txt(s, 10, T + H / 2, 'Power / Influence Level (1 - 10)', { rot: true, anchor: 'middle', bold: true, fill: '#13294b', size: 8 });
+  [['S1: Course Instructor','(Sponsor & Evaluator)',8.4,8.2],['S2: Project Manager','& Dev Team',7.2,7.2],['S3: Campus Admin /','Maintenance Office',6.4,6],['S4: IT / Lab Support','Staff',2.4,6.7],['S5: University Students','(End Users)',7.7,3.4],['S6: Departmental','Exam Cell',2.3,2.6]].forEach(([a, b, i, p]) => {
+    el(s, 'circle', { cx: x(i), cy: y(p), r: 4.5, fill: '#13294b' });
+    el(s, 'rect', { x: x(i) - 36, y: y(p) + 7, width: 72, height: 18, rx: 2, fill: '#fff', stroke: '#64748b' });
+    txt(s, x(i), y(p) + 14.5, a, { anchor: 'middle', bold: true, size: 6.3 }); txt(s, x(i), y(p) + 22.5, b, { anchor: 'middle', bold: true, size: 6.3 });
+  });
+})();
+
+/* Figure 5: progress */
+(() => {
+  const s = document.getElementById('progress'), L = 42, R = 550, T = 26, B = 220;
+  const y = v => B - v * (B - T - 22) / 100, data = [['Day 1 Morning','(Initiation & DB)',15,15],['Day 1 Evening','(Sign-in & UI Base)',33,31],['Day 2 Midday','(Module 2)',50,52],['Day 2 Evening','(Admin Queue)',67,70],['Day 3 Midday','(Summary & Tests)',88,90],['Day 3 Final','(Closure & PDF)',100,100]];
+  title(s, 'Planned vs. Actual Project Progress Across 3-Day Window', 557);
+  el(s, 'rect', { x: L, y: T, width: R - L, height: B - T, fill: 'none', stroke: '#c9d2e0' });
+  for (let v = 0; v <= 100; v += 20) { if (v) el(s, 'line', { x1: L, x2: R, y1: y(v), y2: y(v), stroke: '#d1d5db', 'stroke-dasharray': '1 2' }); txt(s, L - 4, y(v) + 3, v, { anchor: 'end', size: 7.5 }); }
+  txt(s, 12, (T + B) / 2, 'Completion (%)', { rot: true, anchor: 'middle', bold: true, fill: '#13294b', size: 8 });
+  const step = (R - L) / 6, bw = 27;
+  data.forEach(([a, b, p, act], i) => {
+    const cx = L + step * i + step / 2;
+    el(s, 'rect', { x: cx - bw, y: y(p), width: bw, height: B - y(p), fill: '#64748b' });
+    el(s, 'rect', { x: cx, y: y(act), width: bw, height: B - y(act), fill: '#2563eb' });
+    txt(s, cx - bw / 2, y(p) - 3, p + '%', { anchor: 'middle', fill: '#475569', size: 7 });
+    txt(s, cx + bw / 2, y(act) - 3, act + '%', { anchor: 'middle', fill: '#1e40af', bold: true, size: 7 });
+    txt(s, cx, B + 11, a, { anchor: 'middle', size: 7.5 }); txt(s, cx, B + 20, b, { anchor: 'middle', size: 7.5 });
+  });
+  el(s, 'rect', { x: L + 5, y: T + 5, width: 98, height: 26, fill: '#fff', stroke: '#d1d5db' });
+  [['Planned Cumulative %','#64748b'],['Actual Cumulative %','#2563eb']].forEach(([n, c], i) => { el(s, 'rect', { x: L + 10, y: T + 10 + i * 10, width: 12, height: 6, fill: c }); txt(s, L + 27, T + 16 + i * 10, n, { size: 7.5 }); });
+})();
+</script>
+</body>
+</html>

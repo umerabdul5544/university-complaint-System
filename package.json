@@ -1,0 +1,10 @@
+{
+  "name": "campuscare",
+  "version": "1.0.0",
+  "description": "Campus Complaint and Maintenance Management System (SPM Final Project)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "license": "ISC"
+}
